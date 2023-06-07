@@ -1,0 +1,25 @@
+apiVersion: v1
+kind: PersistentVolume
+metadata:
+  name: pvc-526674e4-def4-4b54-b13f-7cf1f88bc5c2 
+  labels:
+    app: riak-kv  # Used by volumeClaimTemplates
+  annotations:
+    pv.kubernetes.io/provisioned-by: kubernetes.io/azure-disk
+  finalizers:
+  - kubernetes.io/pv-protection
+spec:
+  capacity:
+    storage: 200Gi
+  accessModes:
+    - ReadWriteOnce
+  persistentVolumeReclaimPolicy: Retain
+  azureDisk:
+    kind: Managed
+    diskName: kubernetes-dynamic-pvc-526674e4-def4-4b54-b13f-7cf1f88bc5c2
+    diskURI: /subscriptions/9a46dd78-f027-4ac5-8af2-0e04976c7578/resourceGroups/MC_SMARTEDGE-PROD-RG_SMARTEDGE_PROD_K8S_UAENORTH/providers/Microsoft.Compute/disks/kubernetes-dynamic-pvc-526674e4-def4-4b54-b13f-7cf1f88bc5c2 
+    readOnly: false
+    cachingMode: ReadOnly
+  storageClassName: managed-premium-retain-riak-sc # Support volume expansion
+  volumeMode: Filesystem
+
