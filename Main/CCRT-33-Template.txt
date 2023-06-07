@@ -1,0 +1,34 @@
+# This file has been preconfigured by MYHSM
+# Please replace ONLY the information indicated by **REPLACE ME**
+# in the CUSTOMER CONFIGURATION section
+
+# BEGIN MYHSM PRECONFIGURATION
+[ req ]
+distinguished_name = req_distinguished_name
+prompt = no
+[ req_distinguished_name ]
+commonName = CCRT-33
+# END MYHSM PRECONFIGURATION
+
+
+# BEGIN CUSTOMER CONFIGURATION
+
+# Replace this with your 2 character country code, eg GB
+countryName = AE
+
+# Replace this with your state or province, eg Buckinghamshire
+stateOrProvinceName = Dubai
+
+# Replace this with your locality eg Aylesbury
+localityName = Al Barsha 2
+
+# Replace this with your company name eg MYHSM
+0.organizationName = Mercury Payments Services
+
+# Replace this with your department or team name eg Support
+organizationalUnitName = Technology
+
+# Replace this with a contact email address eg support@myhsm.com
+emailAddress = operations@mercury-pay.com
+
+# END CUSTOMER CONFIGURATION
