@@ -1,0 +1,41 @@
+<AzVpnProfile xmlns:i="http://www.w3.org/2001/XMLSchema-instance" xmlns="http://schemas.datacontract.org/2004/07/">
+  <any xmlns:d2p1="http://schemas.datacontract.org/2004/07/System.Xml"
+    i:nil="true" />
+  <clientauth>
+    <aad
+      i:nil="true" />
+    <cert>
+      <hash
+        i:nil="true" />
+      <issuer>4a18b9fe2f461f0f711bba77a000cf7d138af8b8</issuer>
+    </cert>
+    <type>cert</type>
+    <usernamepass
+      i:nil="true" />
+  </clientauth>
+  <clientconfig
+    i:nil="true" />
+  <name>smartedge-sit-dev-vnet</name>
+  <protocolconfig>
+    <sslprotocolConfig>
+      <transportprotocol>tcp</transportprotocol>
+    </sslprotocolConfig>
+  </protocolconfig>
+  <serverlist>
+    <ServerEntry>
+      <displayname
+        i:nil="true" />
+      <fqdn>azuregateway-e4b5007e-ba4c-4982-9192-eb3b19579001-53fba296f177.vpn.azure.com</fqdn>
+    </ServerEntry>
+  </serverlist>
+  <servervalidation>
+    <cert>
+      <hash>A8985D3A65E5E5C4B2D7D66D40C6DD2FB19C5436</hash>
+      <issuer
+        i:nil="true" />
+    </cert>
+    <serversecret>84c9cd66e9a238537538f610e5e04a77aa27fe87b86a2163044a21670bb02bf099a653e8cb75b5ce267936f0b2cdd2dbd8a7b94def690cf4ae6617373d1a91590768c9adf37d80ab207c853ce609faa1100757921e43087affecbb42fe3d00d04903df6eedbf7b7cf8ca3db828ddd610d94dfe4ca426479e82bad78b1432d330bb44b771a6a254b47a36d99f4abad2c1e664aed983c1d93d1a65845cae639405d307fdd7e81363943882f092fee1709e883f34100fa97944dc8f95492ee4041e823ccaa714b5bb2933332da109068453be387a9bdd4b572c9f3a2ad3175dc1c950d2855c1fd88116bff01a32d50e43593dc727ba7ac51917a731fc8908a112b0</serversecret>
+    <type>cert</type>
+  </servervalidation>
+  <version>1</version>
+</AzVpnProfile>
