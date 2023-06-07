@@ -1,0 +1,60 @@
+user azureuser;
+worker_processes auto;
+error_log /var/log/nginx/error.log;
+pid /run/nginx.pid;
+
+# Load dynamic modules. See /usr/share/doc/nginx/README.dynamic.
+include /usr/share/nginx/modules/*.conf;
+load_module /usr/lib/nginx/modules/ngx_stream_module.so;
+
+events {
+    worker_connections 1024;
+}
+
+
+stream {
+
+    upstream auth_myhsm {
+        server 88.84.134.109:10102;
+        server 88.84.134.109:10202;
+   }
+  
+    upstream nonauth_myhsm {
+        server 88.84.134.109:10101;
+        server 88.84.134.109:10201;
+   }
+
+
+
+server {
+        listen      8889 so_keepalive=on;
+
+            proxy_pass                    auth_myhsm;
+            proxy_ssl_certificate         /home/azureuser/MYHSM/auth.pem;
+            proxy_ssl_certificate_key     /home/azureuser/MYHSM/client_MYHSM.key;
+            proxy_ssl_protocols           TLSv1 TLSv1.1 TLSv1.2;
+            proxy_ssl_ciphers             HIGH:!aNULL:!MD5;
+            proxy_ssl_trusted_certificate /home/azureuser/MYHSM/client_MYHSM.crt;
+
+            proxy_ssl_verify        on;
+            proxy_ssl_verify_depth  2;
+            proxy_ssl_session_reuse on;
+        }
+
+server {
+        listen      7779 so_keepalive=on;
+
+            proxy_pass                    nonauth_myhsm;
+            proxy_ssl_certificate         /home/azureuser/MYHSM/auth.pem;
+            proxy_ssl_certificate_key     /home/azureuser/MYHSM/client_MYHSM.key;
+            proxy_ssl_protocols           TLSv1 TLSv1.1 TLSv1.2;
+            proxy_ssl_ciphers             HIGH:!aNULL:!MD5;
+            proxy_ssl_trusted_certificate /home/azureuser/MYHSM/client_MYHSM.crt;
+
+            proxy_ssl_verify        on;
+            proxy_ssl_verify_depth  2;
+            proxy_ssl_session_reuse on;
+	 
+        }
+
+}
